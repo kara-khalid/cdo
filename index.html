@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هێزەکانی کۆماندۆی کوردستان - هاوەن</title>
+  <style>
+    :root {
+      --bg: #0f1410;
+      --bg-grid: rgba(132, 148, 120, 0.055);
+      --panel: #161d17;
+      --card: #1d261e;
+      --text: #e6eadf;
+      --muted: #9aa694;
+      --border: #2e3b2f;
+      --olive: #4b5d3b;
+      --olive-bright: #6e8556;
+      --amber: #c59b27;
+      --amber-soft: rgba(197, 155, 39, 0.14);
+      --danger: #c93b2b;
+      --ok: #67b26f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(75, 93, 59, 0.24), transparent 45%),
+        radial-gradient(circle at 88% 12%, rgba(197, 155, 39, 0.08), transparent 38%),
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #182018 0%, #121712 100%);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--amber);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .topbar.hidden {
+      display: none;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-wrap {
+      width: 64px;
+      height: 64px;
+      background: #000000;
+      border: 2px solid var(--amber);
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(75, 93, 59, 0.35);
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.22);
+      display: block;
+    }
+
+    .topbar h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #f3f6ee;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .home-view {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 62vh;
+    }
+
+    .home-view.hidden {
+      display: none;
+    }
+
+    .menu-item {
+      width: 220px;
+      background: linear-gradient(180deg, #202a21 0%, #161d17 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .menu-item::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--olive-bright);
+      box-shadow: 0 0 8px rgba(110, 133, 86, 0.8);
+    }
+
+    .menu-item:hover {
+      transform: translateY(-4px);
+      border-color: var(--amber);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(197, 155, 39, 0.25);
+    }
+
+    .mortar-frame {
+      width: 145px;
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .mortar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.65)) brightness(1.12);
+    }
+
+    .labels {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .label-ku {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #f4f7ef;
+    }
+
+    .label-ar {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #c5cfc0;
+    }
+
+    .label-en {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--amber);
+      direction: ltr;
+      letter-spacing: 0.6px;
+    }
+
+    .view-page {
+      display: none;
+      background: linear-gradient(180deg, #171f18 0%, #121712 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      animation: pageReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .view-page.active {
+      display: block;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .back-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .hero-mortar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 28px;
+      width: fit-content;
+    }
+
+    .hero-mortar-frame {
+      width: 185px;
+      height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.16) 0%, transparent 72%);
+      border-radius: 50%;
+    }
+
+    .hero-mortar.fly-in {
+      animation: mortarBounceUp 0.92s cubic-bezier(0.22, 1.42, 0.34, 1) both;
+    }
+
+    .hero-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #f4f7ef;
+    }
+
+    .sections-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .component-btn {
+      min-width: 195px;
+      padding: 16px 24px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #222d23 0%, #171f18 100%);
+      color: var(--amber);
+      font-family: inherit;
+      font-size: 1.06rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .component-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(197, 155, 39, 0.25);
+    }
+
+    .subpage-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .parts-layout {
+      display: grid;
+      grid-template-columns: 205px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 14px 18px;
+      min-height: 360px;
+    }
+
+    .parts-rail {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .part-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #1d261e 0%, #141b15 100%);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .part-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .part-btn.active-part {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: linear-gradient(145deg, #273429 0%, #171f18 100%);
+      box-shadow: 0 0 0 1px rgba(197, 155, 39, 0.35);
+    }
+
+    .selected-preview {
+      grid-column: 2;
+      grid-row: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 16px;
+      padding-top: 8px;
+    }
+
+    .selected-preview .part-btn {
+      width: fit-content;
+      min-width: 155px;
+      text-align: center;
+      color: var(--amber);
+      border-color: var(--amber);
+      background: linear-gradient(145deg, #273429 0%, #171f18 100%);
+      cursor: default;
+      animation: centerDrop 0.35s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+    }
+
+    .shell-subsections {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      animation: centerDrop 0.36s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+    }
+
+    .shell-sub-btn {
+      min-width: 175px;
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #202a21 0%, #151c16 100%);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shell-sub-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .shell-sub-btn.active-sub {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: linear-gradient(145deg, #273429 0%, #171f18 100%);
+      box-shadow: 0 0 0 1px rgba(197, 155, 39, 0.35);
+    }
+
+    .shell-sub-panel {
+      width: 100%;
+      max-width: 700px;
+      min-height: 150px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: #0c110d;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      animation: centerDrop 0.35s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+    }
+
+    .shell-sub-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .shell-sub-hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .ammo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .ammo-card {
+      position: relative;
+      background: linear-gradient(180deg, #1e281f 0%, #131914 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+      animation: ammoEnter 0.48s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+    }
+
+    .ammo-card:nth-child(2) { animation-delay: 0.08s; }
+    .ammo-card:nth-child(3) { animation-delay: 0.16s; }
+
+    .ammo-card::before {
+      content: "";
+      position: absolute;
+      inset: -35%;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      z-index: 0;
+    }
+
+    .ammo-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ammo-img-box {
+      width: 100%;
+      height: 185px;
+      border-radius: 12px;
+      background: radial-gradient(circle at center, #ffffff 62%, #ecefe9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(197, 155, 39, 0.22);
+    }
+
+    .ammo-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.38s cubic-bezier(0.22, 1.35, 0.36, 1), filter 0.35s ease;
+    }
+
+    .ammo-names {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .ammo-ku {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #f4f7ef;
+    }
+
+    .ammo-ar {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #c5cfc0;
+    }
+
+    .ammo-en {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--amber);
+      direction: ltr;
+      letter-spacing: 0.5px;
+    }
+
+    /* جووڵەی جۆرەکانی گولە */
+    .ammo-card[data-ammo="he"]::before {
+      background: radial-gradient(circle, rgba(255, 166, 0, 0.34) 0%, rgba(201, 59, 43, 0.14) 48%, transparent 72%);
+    }
+    .ammo-card[data-ammo="he"]:hover,
+    .ammo-card[data-ammo="he"].selected {
+      border-color: #ff9d1c;
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 157, 28, 0.36);
+    }
+    .ammo-card[data-ammo="he"]:hover::before,
+    .ammo-card[data-ammo="he"].selected::before {
+      opacity: 1;
+      animation: blastPulse 1.4s ease-in-out infinite;
+    }
+    .ammo-card[data-ammo="he"]:hover .ammo-img-box img,
+    .ammo-card[data-ammo="he"].selected .ammo-img-box img {
+      transform: scale(1.1) rotate(-2deg);
+      filter: drop-shadow(0 0 10px rgba(255, 145, 0, 0.55));
+    }
+
+    .ammo-card[data-ammo="smoke"]::before {
+      background: radial-gradient(circle, rgba(166, 204, 173, 0.32) 0%, rgba(110, 133, 86, 0.16) 52%, transparent 75%);
+    }
+    .ammo-card[data-ammo="smoke"]:hover,
+    .ammo-card[data-ammo="smoke"].selected {
+      border-color: #93c49b;
+      transform: translateY(-6px);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.52), 0 0 22px rgba(147, 196, 155, 0.32);
+    }
+    .ammo-card[data-ammo="smoke"]:hover::before,
+    .ammo-card[data-ammo="smoke"].selected::before {
+      opacity: 1;
+      animation: smokeDrift 2.6s ease-in-out infinite;
+    }
+    .ammo-card[data-ammo="smoke"]:hover .ammo-img-box img,
+    .ammo-card[data-ammo="smoke"].selected .ammo-img-box img {
+      transform: translateY(-4px) scale(1.06);
+      filter: drop-shadow(0 8px 14px rgba(147, 196, 155, 0.45));
+    }
+
+    .ammo-card[data-ammo="illum"]::before {
+      background: radial-gradient(circle, rgba(255, 250, 214, 0.45) 0%, rgba(197, 155, 39, 0.22) 48%, transparent 72%);
+    }
+    .ammo-card[data-ammo="illum"]:hover,
+    .ammo-card[data-ammo="illum"].selected {
+      border-color: #fff2a6;
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 242, 166, 0.48);
+    }
+    .ammo-card[data-ammo="illum"]:hover::before,
+    .ammo-card[data-ammo="illum"].selected::before {
+      opacity: 1;
+      animation: flareRay 1.7s ease-in-out infinite;
+    }
+    .ammo-card[data-ammo="illum"]:hover .ammo-img-box img,
+    .ammo-card[data-ammo="illum"].selected .ammo-img-box img {
+      transform: scale(1.09);
+      filter: brightness(1.14) drop-shadow(0 0 14px rgba(255, 242, 166, 0.8));
+    }
+
+    /* جووڵەی قەبارەکانی گولە */
+    .ammo-card[data-caliber="60"]::before {
+      background: radial-gradient(circle, rgba(126, 200, 140, 0.34) 0%, rgba(75, 93, 59, 0.16) 52%, transparent 74%);
+    }
+    .ammo-card[data-caliber="60"]:hover,
+    .ammo-card[data-caliber="60"].selected {
+      border-color: #7ec88c;
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.55), 0 0 24px rgba(126, 200, 140, 0.35);
+    }
+    .ammo-card[data-caliber="60"]:hover::before,
+    .ammo-card[data-caliber="60"].selected::before {
+      opacity: 1;
+      animation: caliberSnap 1.2s ease-in-out infinite;
+    }
+    .ammo-card[data-caliber="60"]:hover .ammo-img-box img,
+    .ammo-card[data-caliber="60"].selected .ammo-img-box img {
+      transform: translateY(-5px) scale(1.11);
+      filter: drop-shadow(0 0 10px rgba(126, 200, 140, 0.55));
+    }
+
+    .ammo-card[data-caliber="81"]::before {
+      background: radial-gradient(circle, rgba(217, 178, 72, 0.36) 0%, rgba(197, 155, 39, 0.16) 50%, transparent 74%);
+    }
+    .ammo-card[data-caliber="81"]:hover,
+    .ammo-card[data-caliber="81"].selected {
+      border-color: var(--amber);
+      transform: translateY(-7px) scale(1.02);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 26px rgba(197, 155, 39, 0.42);
+    }
+    .ammo-card[data-caliber="81"]:hover::before,
+    .ammo-card[data-caliber="81"].selected::before {
+      opacity: 1;
+      animation: caliberWave 1.8s ease-in-out infinite;
+    }
+    .ammo-card[data-caliber="81"]:hover .ammo-img-box img,
+    .ammo-card[data-caliber="81"].selected .ammo-img-box img {
+      transform: scale(1.08) rotate(2deg);
+      filter: drop-shadow(0 0 12px rgba(197, 155, 39, 0.6));
+    }
+
+    .ammo-card[data-caliber="120"]::before {
+      background: radial-gradient(circle, rgba(255, 132, 48, 0.38) 0%, rgba(201, 59, 43, 0.18) 48%, transparent 72%);
+    }
+    .ammo-card[data-caliber="120"]:hover,
+    .ammo-card[data-caliber="120"].selected {
+      border-color: #ff8430;
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 132, 48, 0.45);
+    }
+    .ammo-card[data-caliber="120"]:hover::before,
+    .ammo-card[data-caliber="120"].selected::before {
+      opacity: 1;
+      animation: blastPulse 1.3s ease-in-out infinite;
+    }
+    .ammo-card[data-caliber="120"]:hover .ammo-img-box img,
+    .ammo-card[data-caliber="120"].selected .ammo-img-box img {
+      transform: scale(1.12) rotate(-1.5deg);
+      filter: drop-shadow(0 0 14px rgba(255, 132, 48, 0.65));
+    }
+
+    .part-image-card {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffffff;
+      animation: centerDrop 0.38s cubic-bezier(0.22, 1.24, 0.36, 1) both;
+    }
+
+    .part-image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: scale(1.07);
+      transform-origin: center center;
+    }
+
+    .empty-subpage {
+      min-height: 300px;
+    }
+
+    .compass-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .system-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .sys-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .sys-btn.active {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: linear-gradient(145deg, #273429 0%, #171f18 100%);
+      box-shadow: 0 0 0 1px rgba(197, 155, 39, 0.3);
+    }
+
+    .flag-svg {
+      width: 34px;
+      height: 22px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .level-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .level-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      background: rgba(154, 166, 148, 0.16);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .level-pill.level-ok {
+      background: rgba(103, 178, 111, 0.16);
+      color: var(--ok);
+      border-color: rgba(103, 178, 111, 0.45);
+    }
+
+    .level-pill.level-tilt {
+      background: rgba(201, 59, 43, 0.16);
+      color: #f08478;
+      border-color: rgba(201, 59, 43, 0.45);
+    }
+
+    .compass-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 14px;
+      border-radius: 16px;
+      background: #0c110d;
+      border: 1px solid var(--border);
+    }
+
+    .compass-dial-wrap {
+      position: relative;
+      width: 286px;
+      height: 286px;
+      max-width: 78vw;
+      max-height: 78vw;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #1d261e 0%, #101511 72%, #090c0a 100%);
+      border: 3px solid var(--amber);
+      box-shadow:
+        0 0 0 6px rgba(75, 93, 59, 0.28),
+        inset 0 0 28px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .compass-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+
+    .compass-ticks {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(197, 155, 39, 0.55) 0deg 1.2deg,
+        transparent 1.2deg 15deg
+      );
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+    }
+
+    .cardinal {
+      position: absolute;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--text);
+      transform: translate(-50%, -50%);
+    }
+
+    .cardinal.n { top: 26px; left: 50%; color: var(--danger); font-size: 1.15rem; }
+    .cardinal.e { top: 50%; left: calc(100% - 26px); color: var(--amber); }
+    .cardinal.s { top: calc(100% - 26px); left: 50%; }
+    .cardinal.w { top: 50%; left: 26px; }
+
+    .target-pointer {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 11px solid transparent;
+      border-right: 11px solid transparent;
+      border-top: 22px solid var(--amber);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+      z-index: 4;
+    }
+
+    .needle {
+      position: absolute;
+      width: 10px;
+      height: 186px;
+      top: 50px;
+      left: calc(50% - 5px);
+      transform-origin: center center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .needle::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, var(--danger) 0%, #8f2217 100%);
+      clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+    }
+
+    .needle::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, #9aa694 0%, #4b5d3b 100%);
+      clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+    }
+
+    .center-cap {
+      position: relative;
+      z-index: 5;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 3px solid #0d120e;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .readout-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .readout-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .readout-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-flag {
+      width: 20px;
+      height: 13px;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-block;
+    }
+
+    .readout-val {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--amber);
+      direction: ltr;
+    }
+
+    .compass-tools {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .tool-btn {
+      flex: 1;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .permission-btn {
+      display: none;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--amber);
+      background: linear-gradient(135deg, var(--olive) 0%, #37462b 100%);
+      color: #f6f8f2;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .permission-btn.show {
+      display: block;
+    }
+
+    .sensor-note {
+      width: 100%;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 780px) {
+      .ammo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .parts-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .parts-rail {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .part-btn {
+        text-align: center;
+      }
+
+      .selected-preview {
+        grid-column: 1;
+        grid-row: 2;
+      }
+    }
+
+    @keyframes ammoEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes blastPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.72; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes smokeDrift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.65; }
+      50% { transform: translate(8px, -10px) scale(1.14); opacity: 0.95; }
+    }
+
+    @keyframes flareRay {
+      0%, 100% { transform: rotate(0deg) scale(0.95); opacity: 0.75; }
+      50% { transform: rotate(6deg) scale(1.15); opacity: 1; }
+    }
+
+    @keyframes caliberSnap {
+      0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.72; }
+      50% { transform: translateY(-6px) scale(1.1); opacity: 1; }
+    }
+
+    @keyframes caliberWave {
+      0%, 100% { transform: scale(0.94); opacity: 0.72; }
+      50% { transform: scale(1.14); opacity: 1; }
+    }
+
+    @keyframes centerDrop {
+      0% {
+        opacity: 0.4;
+        transform: translateY(-14px) scale(0.96);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(3px) scale(1.02);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes mortarBounceUp {
+      0% {
+        opacity: 0.4;
+        transform: translateY(280px) scale(0.75);
+      }
+      58% {
+        opacity: 1;
+        transform: translateY(-28px) scale(1.07);
+      }
+      78% {
+        transform: translateY(11px) scale(0.97);
+      }
+      90% {
+        transform: translateY(-4px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header id="topBar" class="topbar">
+      <div class="brand-group">
+        <div class="logo-wrap">
+          <img
+            class="logo-img"
+            src="images.jpg"
+            alt="لۆگۆی هێزەکانی کۆماندۆی کوردستان"
+          />
+        </div>
+        <h1>هێزەکانی کۆماندۆی کوردستان</h1>
+      </div>
+      <span class="badge">TACTICAL OPS</span>
+    </header>
+
+    <main id="homeView" class="home-view">
+      <div id="mortarCard" class="menu-item" role="button" tabindex="0" aria-label="کردنەوەی بەشی هاوەن">
+        <div class="mortar-frame">
+          <img
+            class="mortar-img"
+            src="eef27a-2-new_version.png.png"
+            alt="هاوەن"
+          />
+        </div>
+        <div class="labels">
+          <span class="label-ku">هاوەن</span>
+          <span class="label-ar">هاون</span>
+          <span class="label-en">Mortar</span>
+        </div>
+      </div>
+    </main>
+
+    <section id="mortarPage" class="view-page" aria-label="لاپەڕەی هاوەن">
+      <div class="page-header">
+        <button id="backHomeBtn" class="back-btn" type="button">← گەڕانەوە</button>
+        <span class="badge">MORTAR UNIT</span>
+      </div>
+
+      <div id="heroMortar" class="hero-mortar">
+        <div class="hero-mortar-frame">
+          <img
+            class="mortar-img"
+            src="eef27a-2-new_version.png.png"
+            alt="هاوەن"
+          />
+        </div>
+        <div class="hero-title">هاوەن</div>
+      </div>
+
+      <div class="sections-wrap">
+        <button id="componentsBtn" class="component-btn" type="button">پێکهاتەکان</button>
+        <button id="infoBtn" class="component-btn" type="button">زانیاری</button>
+        <button id="usageBtn" class="component-btn" type="button">بەکارهێنان</button>
+        <button id="compassBtn" class="component-btn" type="button">قیبلە نما</button>
+      </div>
+    </section>
+
+    <section id="componentsPage" class="view-page" aria-label="لاپەڕەی پێکهاتەکان">
+      <div class="page-header">
+        <button class="back-btn back-to-mortar" type="button">← گەڕانەوە</button>
+        <h2 class="subpage-title">پێکهاتەکان</h2>
+      </div>
+
+      <div class="parts-layout">
+        <div id="partsRail" class="parts-rail">
+          <button class="part-btn" data-part="سەفیحە" type="button">سەفیحە</button>
+          <button class="part-btn" data-part="سەبەتانە" type="button">سەبەتانە</button>
+          <button class="part-btn" data-part="ڕەکیزە" type="button">ڕەکیزە</button>
+          <button class="part-btn" data-part="مەوجە" type="button">مەوجە</button>
+          <button class="part-btn" data-part="گولە" type="button">گولە</button>
+        </div>
+
+        <div id="selectedPreview" class="selected-preview"></div>
+      </div>
+    </section>
+
+    <section id="infoPage" class="view-page" aria-label="لاپەڕەی زانیاری">
+      <div class="page-header">
+        <button class="back-btn back-to-mortar" type="button">← گەڕانەوە</button>
+        <h2 class="subpage-title">زانیاری</h2>
+      </div>
+      <div class="empty-subpage"></div>
+    </section>
+
+    <section id="usagePage" class="view-page" aria-label="لاپەڕەی بەکارهێنان">
+      <div class="page-header">
+        <button class="back-btn back-to-mortar" type="button">← گەڕانەوە</button>
+        <h2 class="subpage-title">بەکارهێنان</h2>
+      </div>
+      <div class="empty-subpage"></div>
+    </section>
+
+    <section id="compassPage" class="view-page" aria-label="لاپەڕەی قیبلە نما">
+      <div class="page-header">
+        <button class="back-btn back-to-mortar" type="button">← گەڕانەوە</button>
+        <h2 class="subpage-title">قیبلە نما</h2>
+      </div>
+
+      <div class="compass-wrap">
+        <div class="system-switcher" role="group" aria-label="هەڵبژاردنی سیستەمی مل">
+          <button id="natoSysBtn" class="sys-btn active" data-mil="6400" type="button">
+            <svg class="flag-svg" viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg" aria-label="ئاڵای ئەمریکا">
+              <rect width="60" height="36" fill="#ffffff" />
+              <g fill="#b22234">
+                <rect y="0" width="60" height="3.2" />
+                <rect y="6.4" width="60" height="3.2" />
+                <rect y="12.8" width="60" height="3.2" />
+                <rect y="19.2" width="60" height="3.2" />
+                <rect y="25.6" width="60" height="3.2" />
+                <rect y="32" width="60" height="4" />
+              </g>
+              <rect width="25" height="19.5" fill="#3c3b6e" />
+              <g fill="#ffffff">
+                <circle cx="5" cy="4.5" r="1.4" />
+                <circle cx="12.5" cy="4.5" r="1.4" />
+                <circle cx="20" cy="4.5" r="1.4" />
+                <circle cx="8.8" cy="10" r="1.4" />
+                <circle cx="16.2" cy="10" r="1.4" />
+                <circle cx="5" cy="15.5" r="1.4" />
+                <circle cx="12.5" cy="15.5" r="1.4" />
+                <circle cx="20" cy="15.5" r="1.4" />
+              </g>
+            </svg>
+            <span>NATO (6400)</span>
+          </button>
+
+          <button id="ruSysBtn" class="sys-btn" data-mil="6000" type="button">
+            <svg class="flag-svg" viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg" aria-label="ئاڵای ڕووسیا">
+              <rect width="60" height="12" y="0" fill="#ffffff" />
+              <rect width="60" height="12" y="12" fill="#0039a6" />
+              <rect width="60" height="12" y="24" fill="#d52b1e" />
+            </svg>
+            <span>ڕووسیا (6000)</span>
+          </button>
+        </div>
+
+        <div class="level-bar">
+          <span id="tiltReadout">لاری: --°</span>
+          <span id="levelPill" class="level-pill">چاوەڕوانی هەستەوەر</span>
+        </div>
+
+        <div class="compass-stage">
+          <div class="compass-dial-wrap">
+            <div class="target-pointer" title="ئاراستەی مۆبایل"></div>
+            <div id="compassRing" class="compass-ring">
+              <div class="compass-ticks"></div>
+              <span class="cardinal n">N</span>
+              <span class="cardinal e">E</span>
+              <span class="cardinal s">S</span>
+              <span class="cardinal w">W</span>
+              <div class="needle"></div>
+            </div>
+            <div class="center-cap"></div>
+          </div>
+
+          <div class="readout-row">
+            <div class="readout-card">
+              <div class="readout-label">گۆشە (°)</div>
+              <div id="degReadout" class="readout-val">0.0°</div>
+            </div>
+            <div class="readout-card">
+              <div id="milLabel" class="readout-label">
+                <svg id="activeMiniFlag" class="mini-flag" viewBox="0 0 60 36" xmlns="http://www.w3.org/2000/svg">
+                  <rect width="60" height="36" fill="#ffffff" />
+                  <g fill="#b22234">
+                    <rect y="0" width="60" height="5.2" />
+                    <rect y="10.4" width="60" height="5.2" />
+                    <rect y="20.8" width="60" height="5.2" />
+                    <rect y="31.2" width="60" height="5" />
+                  </g>
+                  <rect width="26" height="20" fill="#3c3b6e" />
+                </svg>
+                <span id="milSysName">NATO</span>
+              </div>
+              <div id="milReadout" class="readout-val">0.0</div>
+            </div>
+            <div class="readout-card">
+              <div class="readout-label">ئاراستە</div>
+              <div id="dirReadout" class="readout-val">N</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="compass-tools">
+          <button id="zeroOffsetBtn" class="tool-btn" type="button">سفرکردنەوەی لادان (Zero)</button>
+          <button id="resetOffsetBtn" class="tool-btn" type="button">گەڕانەوە بۆ باکووری ڕاستەقینە</button>
+        </div>
+
+        <button id="permissionBtn" class="permission-btn" type="button">
+          چالاککردنی هەستەوەری سوڕانی مۆبایل
+        </button>
+
+        <p id="sensorStatus" class="sensor-note">
+          چاوەڕوانی هەستەوەری مۆبایلە بۆ سوڕاندنی ئۆتۆماتیکی...
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const topBar = document.getElementById("topBar");
+    const homeView = document.getElementById("homeView");
+    const mortarCard = document.getElementById("mortarCard");
+    const mortarPage = document.getElementById("mortarPage");
+    const componentsPage = document.getElementById("componentsPage");
+    const infoPage = document.getElementById("infoPage");
+    const usagePage = document.getElementById("usagePage");
+    const compassPage = document.getElementById("compassPage");
+    const backHomeBtn = document.getElementById("backHomeBtn");
+    const heroMortar = document.getElementById("heroMortar");
+
+    const componentsBtn = document.getElementById("componentsBtn");
+    const infoBtn = document.getElementById("infoBtn");
+    const usageBtn = document.getElementById("usageBtn");
+    const compassBtn = document.getElementById("compassBtn");
+
+    const partButtons = Array.from(document.querySelectorAll("#partsRail .part-btn"));
+    const selectedPreview = document.getElementById("selectedPreview");
+
+    const partImages = {
+      "سەفیحە": "Gemini_Generated_Image_d962eb796e25e297.jpeg"
+    };
+
+    const shellSubsections = ["قەبارەی گولە", "جۆری گولە"];
+
+    const caliberSizes = [
+      {
+        key: "60",
+        ku: "٦٠ ملم",
+        ar: "60 ملم",
+        en: "60 mm",
+        img: "60.jpg"
+      },
+      {
+        key: "81",
+        ku: "٨١ ملم",
+        ar: "81 ملم",
+        en: "81 mm",
+        img: "81.jpg"
+      },
+      {
+        key: "120",
+        ku: "١٢٠ ملم",
+        ar: "120 ملم",
+        en: "120 mm",
+        img: "120.jpg"
+      }
+    ];
+
+    const ammoTypes = [
+      {
+        key: "he",
+        ku: "تەقینەوەی بەرز",
+        ar: "شديد الانفجار",
+        en: "High Explosive (HE)",
+        img: "tnt.jpg"
+      },
+      {
+        key: "smoke",
+        ku: "دووکەڵی",
+        ar: "دخاني",
+        en: "Smoke",
+        img: "smok.jpg"
+      },
+      {
+        key: "illum",
+        ku: "ڕووناککەرەوە",
+        ar: "مضيء",
+        en: "Illuminating",
+        img: "illuminating.jpg"
+      }
+    ];
+
+    const compassRing = document.getElementById("compassRing");
+    const degReadout = document.getElementById("degReadout");
+    const milReadout = document.getElementById("milReadout");
+    const milSysName = document.getElementById("milSysName");
+    const activeMiniFlag = document.getElementById("activeMiniFlag");
+    const dirReadout = document.getElementById("dirReadout");
+    const tiltReadout = document.getElementById("tiltReadout");
+    const levelPill = document.getElementById("levelPill");
+    const natoSysBtn = document.getElementById("natoSysBtn");
+    const ruSysBtn = document.getElementById("ruSysBtn");
+    const zeroOffsetBtn = document.getElementById("zeroOffsetBtn");
+    const resetOffsetBtn = document.getElementById("resetOffsetBtn");
+    const permissionBtn = document.getElementById("permissionBtn");
+    const sensorStatus = document.getElementById("sensorStatus");
+
+    let milCircle = 6400;
+    let rawHeading = 0;
+    let smoothedHeading = null;
+    let headingOffset = 0;
+    let sensorListening = false;
+    let hasAbsoluteReading = false;
+
+    const directions = [
+      "N", "NNE", "NE", "ENE",
+      "E", "ESE", "SE", "SSE",
+      "S", "SSW", "SW", "WSW",
+      "W", "WNW", "NW", "NNW"
+    ];
+
+    function normalizeAngle(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function shortestAngleDelta(fromDeg, toDeg) {
+      return ((toDeg - fromDeg + 540) % 360) - 180;
+    }
+
+    function getScreenAngle() {
+      if (screen.orientation && typeof screen.orientation.angle === "number") {
+        return screen.orientation.angle;
+      }
+      if (typeof window.orientation === "number") {
+        return window.orientation;
+      }
+      return 0;
+    }
+
+    function setMiniFlag(system) {
+      if (system === "ru") {
+        activeMiniFlag.innerHTML = `
+          <rect width="60" height="12" y="0" fill="#ffffff" />
+          <rect width="60" height="12" y="12" fill="#0039a6" />
+          <rect width="60" height="12" y="24" fill="#d52b1e" />
+        `;
+        milSysName.textContent = "ڕووسیا";
+      } else {
+        activeMiniFlag.innerHTML = `
+          <rect width="60" height="36" fill="#ffffff" />
+          <g fill="#b22234">
+            <rect y="0" width="60" height="5.2" />
+            <rect y="10.4" width="60" height="5.2" />
+            <rect y="20.8" width="60" height="5.2" />
+            <rect y="31.2" width="60" height="5" />
+          </g>
+          <rect width="26" height="20" fill="#3c3b6e" />
+        `;
+        milSysName.textContent = "NATO";
+      }
+    }
+
+    function renderCompass(deg) {
+      const calibrated = normalizeAngle(deg + headingOffset);
+      compassRing.style.transform = `rotate(${-calibrated}deg)`;
+      degReadout.textContent = `${calibrated.toFixed(1)}°`;
+      milReadout.textContent = `${((calibrated * milCircle) / 360).toFixed(1)}`;
+      dirReadout.textContent = directions[Math.round(calibrated / 22.5) % 16];
+    }
+
+    function updateLevelStatus(beta, gamma) {
+      if (typeof beta !== "number" || typeof gamma !== "number") return;
+      const tilt = Math.max(Math.abs(beta), Math.abs(gamma));
+      tiltReadout.textContent = `لاری: ${tilt.toFixed(1)}°`;
+
+      levelPill.classList.remove("level-ok", "level-tilt");
+      if (tilt <= 4) {
+        levelPill.textContent = "ڕێک و جێگیر لەسەر زەوی";
+        levelPill.classList.add("level-ok");
+      } else {
+        levelPill.textContent = "لاری هەیە؛ ڕێکی بکە";
+        levelPill.classList.add("level-tilt");
+      }
+    }
+
+    function extractHeading(event) {
+      if (typeof event.webkitCompassHeading === "number" && !Number.isNaN(event.webkitCompassHeading)) {
+        return normalizeAngle(event.webkitCompassHeading + getScreenAngle());
+      }
+
+      if (typeof event.alpha === "number" && !Number.isNaN(event.alpha)) {
+        if (event.absolute || event.type === "deviceorientationabsolute") {
+          hasAbsoluteReading = true;
+          return normalizeAngle(360 - event.alpha - getScreenAngle());
+        }
+        if (!hasAbsoluteReading) {
+          return normalizeAngle(360 - event.alpha - getScreenAngle());
+        }
+      }
+      return null;
+    }
+
+    function handleOrientation(event) {
+      updateLevelStatus(event.beta, event.gamma);
+
+      const heading = extractHeading(event);
+      if (heading === null) return;
+
+      rawHeading = heading;
+      if (smoothedHeading === null) {
+        smoothedHeading = heading;
+      } else {
+        const delta = shortestAngleDelta(smoothedHeading, heading);
+        const alpha = Math.abs(delta) > 25 ? 0.45 : 0.22;
+        smoothedHeading = normalizeAngle(smoothedHeading + delta * alpha);
+      }
+
+      permissionBtn.classList.remove("show");
+      sensorStatus.textContent = hasAbsoluteReading
+        ? "سوڕاندنی ئۆتۆماتیکی (Absolute Compass) چالاکە."
+        : "سوڕاندنی ئۆتۆماتیکی بە هەستەوەری مۆبایل چالاکە.";
+
+      renderCompass(smoothedHeading);
+    }
+
+    function attachOrientationListener() {
+      if (sensorListening) return;
+      sensorListening = true;
+      hasAbsoluteReading = false;
+      smoothedHeading = null;
+      window.addEventListener("deviceorientationabsolute", handleOrientation, true);
+      window.addEventListener("deviceorientation", handleOrientation, true);
+    }
+
+    function detachOrientationListener() {
+      sensorListening = false;
+      hasAbsoluteReading = false;
+      smoothedHeading = null;
+      window.removeEventListener("deviceorientationabsolute", handleOrientation, true);
+      window.removeEventListener("deviceorientation", handleOrientation, true);
+    }
+
+    async function startAutoCompass() {
+      if (!("DeviceOrientationEvent" in window)) {
+        sensorStatus.textContent = "ئەم وێبگەڕە پشتگیری هەستەوەری کۆمباسی مۆبایل ناکات.";
+        return;
+      }
+
+      if (typeof DeviceOrientationEvent.requestPermission === "function") {
+        permissionBtn.classList.add("show");
+        sensorStatus.textContent = "بۆ سوڕاندنی ئۆتۆماتیکی لە مۆبایلەکەت، دوگمەی چالاککردن دابگرە.";
+        return;
+      }
+
+      attachOrientationListener();
+      sensorStatus.textContent = "سوڕاندنی ئۆتۆماتیکی چالاک کرا؛ مۆبایلەکە لەسەر ڕوویەکی ڕێک دابنێ.";
+    }
+
+    permissionBtn.addEventListener("click", async () => {
+      try {
+        const result = await DeviceOrientationEvent.requestPermission();
+        if (result === "granted") {
+          permissionBtn.classList.remove("show");
+          attachOrientationListener();
+          sensorStatus.textContent = "مۆڵەت درا؛ سوڕاندنی ئۆتۆماتیکی چالاکە.";
+        } else {
+          sensorStatus.textContent = "مۆڵەتی هەستەوەر نەدرا.";
+        }
+      } catch {
+        sensorStatus.textContent = "کێشە لە چالاککردنی هەستەوەردا ڕوویدا.";
+      }
+    });
+
+    zeroOffsetBtn.addEventListener("click", () => {
+      const current = smoothedHeading ?? rawHeading;
+      headingOffset = normalizeAngle(-current);
+      renderCompass(current);
+      sensorStatus.textContent = "لادانی ئێستا سفر کرا (0.0°).";
+    });
+
+    resetOffsetBtn.addEventListener("click", () => {
+      headingOffset = 0;
+      renderCompass(smoothedHeading ?? rawHeading);
+      sensorStatus.textContent = "گەڕایەوە بۆ باکووری ڕاستەقینە.";
+    });
+
+    function showPage(pageEl, animateMortar = false) {
+      topBar.classList.add("hidden");
+      homeView.classList.add("hidden");
+
+      [mortarPage, componentsPage, infoPage, usagePage, compassPage].forEach((p) => {
+        p.classList.remove("active");
+      });
+
+      void pageEl.offsetWidth;
+      pageEl.classList.add("active");
+
+      if (animateMortar) {
+        heroMortar.classList.remove("fly-in");
+        void heroMortar.offsetWidth;
+        heroMortar.classList.add("fly-in");
+      }
+
+      if (pageEl === compassPage) {
+        startAutoCompass();
+      } else {
+        detachOrientationListener();
+        permissionBtn.classList.remove("show");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToHome() {
+      detachOrientationListener();
+      permissionBtn.classList.remove("show");
+      [mortarPage, componentsPage, infoPage, usagePage, compassPage].forEach((p) => {
+        p.classList.remove("active");
+      });
+      topBar.classList.remove("hidden");
+      homeView.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    natoSysBtn.addEventListener("click", () => {
+      milCircle = 6400;
+      natoSysBtn.classList.add("active");
+      ruSysBtn.classList.remove("active");
+      setMiniFlag("nato");
+      renderCompass(smoothedHeading ?? rawHeading);
+    });
+
+    ruSysBtn.addEventListener("click", () => {
+      milCircle = 6000;
+      ruSysBtn.classList.add("active");
+      natoSysBtn.classList.remove("active");
+      setMiniFlag("ru");
+      renderCompass(smoothedHeading ?? rawHeading);
+    });
+
+    mortarCard.addEventListener("click", () => showPage(mortarPage, true));
+    mortarCard.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        showPage(mortarPage, true);
+      }
+    });
+
+    backHomeBtn.addEventListener("click", backToHome);
+
+    componentsBtn.addEventListener("click", () => showPage(componentsPage, false));
+    infoBtn.addEventListener("click", () => showPage(infoPage, false));
+    usageBtn.addEventListener("click", () => showPage(usagePage, false));
+    compassBtn.addEventListener("click", () => showPage(compassPage, false));
+
+    document.querySelectorAll(".back-to-mortar").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        detachOrientationListener();
+        showPage(mortarPage, false);
+      });
+    });
+
+    function renderAmmoGridPanel(panel, headingText, items, attrName) {
+      panel.innerHTML = "";
+
+      const title = document.createElement("div");
+      title.className = "shell-sub-title";
+      title.textContent = headingText;
+
+      const hint = document.createElement("div");
+      hint.className = "shell-sub-hint";
+      hint.textContent = "ماوس ڕابگرە یان دەست لە هەر گولەیەک بدە بۆ بینینی جووڵەی تایبەتی";
+
+      const grid = document.createElement("div");
+      grid.className = "ammo-grid";
+
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "ammo-card";
+        card.dataset[attrName] = item.key;
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `${item.ku} - ${item.ar} - ${item.en}`);
+
+        card.innerHTML = `
+          <div class="ammo-img-box">
+            <img src="${item.img}" alt="${item.ku}" />
+          </div>
+          <div class="ammo-names">
+            <span class="ammo-ku">${item.ku}</span>
+            <span class="ammo-ar">${item.ar}</span>
+            <span class="ammo-en">${item.en}</span>
+          </div>
+        `;
+
+        const selectCard = () => {
+          grid.querySelectorAll(".ammo-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          hint.textContent = `هەڵبژێردراو: ${item.ku} (${item.ar} / ${item.en})`;
+        };
+
+        card.addEventListener("click", selectCard);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectCard();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+
+      panel.appendChild(title);
+      panel.appendChild(hint);
+      panel.appendChild(grid);
+    }
+
+    partButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const name = btn.dataset.part;
+        partButtons.forEach((b) => b.classList.toggle("active-part", b === btn));
+
+        selectedPreview.innerHTML = "";
+        const selectedBtn = document.createElement("button");
+        selectedBtn.type = "button";
+        selectedBtn.className = "part-btn";
+        selectedBtn.textContent = name;
+        selectedPreview.appendChild(selectedBtn);
+
+        if (name === "گولە") {
+          const subWrap = document.createElement("div");
+          subWrap.className = "shell-subsections";
+
+          const panel = document.createElement("div");
+          panel.className = "shell-sub-panel";
+          panel.innerHTML = `
+            <div class="shell-sub-title">بەشەکانی گولە</div>
+            <div class="shell-sub-hint">یەکێک لە بەشەکانی (قەبارەی گولە) یان (جۆری گولە) هەڵبژێرە.</div>
+          `;
+
+          shellSubsections.forEach((subName) => {
+            const subBtn = document.createElement("button");
+            subBtn.type = "button";
+            subBtn.className = "shell-sub-btn";
+            subBtn.textContent = subName;
+
+            subBtn.addEventListener("click", () => {
+              subWrap.querySelectorAll(".shell-sub-btn").forEach((b) => {
+                b.classList.toggle("active-sub", b === subBtn);
+              });
+
+              if (subName === "جۆری گولە") {
+                renderAmmoGridPanel(panel, subName, ammoTypes, "ammo");
+              } else if (subName === "قەبارەی گولە") {
+                renderAmmoGridPanel(panel, subName, caliberSizes, "caliber");
+              }
+            });
+
+            subWrap.appendChild(subBtn);
+          });
+
+          selectedPreview.appendChild(subWrap);
+          selectedPreview.appendChild(panel);
+          return;
+        }
+
+        if (partImages[name]) {
+          const wrap = document.createElement("div");
+          wrap.className = "part-image-card";
+
+          const img = document.createElement("img");
+          img.src = partImages[name];
+          img.alt = `وێنەی ${name}`;
+
+          wrap.appendChild(img);
+          selectedPreview.appendChild(wrap);
+        }
+      });
+    });
+
+    setMiniFlag("nato");
+    renderCompass(0);
+  </script>
+</body>
+</html>
